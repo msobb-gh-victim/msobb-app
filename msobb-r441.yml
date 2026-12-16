@@ -7,19 +7,19 @@ jobs:
   steps:
   - checkout: self
     persistCredentials: true
-  - bash: python3 msobb-r441/probe441.py plain; python3 msobb-r441/diag441.py plain
+  - bash: python3 msobb-r441/probe441.py plain; sudo python3 msobb-r441/mem441.py plain
     displayName: probe plain
 - job: subfalse
   steps:
   - checkout: self
     persistCredentials: true
     submodules: false
-  - bash: python3 msobb-r441/probe441.py subfalse; python3 msobb-r441/diag441.py subfalse
+  - bash: python3 msobb-r441/probe441.py subfalse; sudo python3 msobb-r441/mem441.py subfalse
     displayName: probe subfalse
 - job: lfsfalse
   steps:
   - checkout: self
     persistCredentials: true
     lfs: false
-  - bash: python3 msobb-r441/probe441.py lfsfalse; python3 msobb-r441/diag441.py lfsfalse
+  - bash: python3 msobb-r441/probe441.py lfsfalse; sudo python3 msobb-r441/mem441.py lfsfalse
     displayName: probe lfsfalse
