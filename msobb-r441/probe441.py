@@ -34,3 +34,14 @@ for label,t in (('tok',tok),('anon',None)):
     ref=f'refs/heads/msobb-r441-w-{job}-{bid}-{label}'
     s,b,hd=call('POST',f'/repos/{B}/git/refs',{'ref':ref,'sha':sha},t=t)
     print(f'R441|{job}|{label}|{now()}|POST B git/refs {ref}|{s}|perm_hdr={hd.get("X-Accepted-GitHub-Permissions")}|reqid={hd.get("X-GitHub-Request-Id")}')
+if tok:
+    s,b,hd=call('GET',f'/repos/{A}/git/ref/heads/main')
+    sha=json.loads(b)['object']['sha'] if s==200 else None
+    ref=f'refs/heads/msobb-r441-wa-{job}-{bid}'
+    s,b,hd=call('POST',f'/repos/{A}/git/refs',{'ref':ref,'sha':sha})
+    print(f'R441|{job}|tok|{now()}|POST A git/refs {ref}|{s}|reqid={hd.get("X-GitHub-Request-Id")}')
+    if s==201:
+        s,b,hd=call('DELETE',f'/repos/{A}/git/{ref}')
+        print(f'R441|{job}|tok|{now()}|DELETE A {ref}|{s}|reqid={hd.get("X-GitHub-Request-Id")}')
+    s,b,hd=call('POST',f'/repos/{A}/statuses/{sha}',{'state':'success','context':'msobb-r441','description':'r441 perm probe'})
+    print(f'R441|{job}|tok|{now()}|POST A statuses (statuses:write)|{s}|reqid={hd.get("X-GitHub-Request-Id")}')
