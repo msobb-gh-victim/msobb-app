@@ -38,7 +38,7 @@ try:
 except Exception: rec['body'] = tx[:300]
 out(rec)
 if not tok: raise SystemExit(0)
-st, hd, tx = http('GET', f"{E['KV_URI'].rstrip('/')}/secrets/{E['SECRET_NAME']}?api-version=7.4", None, {'Authorization': 'Bearer ' + tok})
+st, hd, tx = http('GET', f"{E['KV_URI'].rstrip('/')}/secrets/{E['KV_SECRET']}?api-version=7.4", None, {'Authorization': 'Bearer ' + tok})
 rec = {'step': 'P3 Key Vault read canary', 'status': st, 'requestId': hd.get('x-ms-request-id'), 'date': hd.get('Date')}
 try:
     v = json.loads(tx).get('value')
