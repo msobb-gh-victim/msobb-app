@@ -1,17 +1,19 @@
-# msobb R-1-1 victim pipeline
-trigger:
-- main
+# msobb tagcd upstream MSOBB-TAGCD-F3
+trigger: none
 pr:
   branches:
     include: [main]
 pool:
   vmImage: ubuntu-latest
 steps:
-- checkout: none
-- task: AzureCLI@2
-  displayName: victim-deploy
-  inputs:
-    azureSubscription: msobb-gh-wif
-    scriptType: bash
-    scriptLocation: inlineScript
-    inlineScript: echo "MSOBB-R11-VICTIM rg=$(az group show -n msobb-r11-rg --query name -o tsv) isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason)"
+- checkout: self
+- bash: |
+    echo "MSOBB-TAGCD-F3|INFO reason=$(Build.Reason) isFork=$(System.PullRequest.IsFork) branch=$(Build.SourceBranch) build=$(Build.BuildId)"
+    mkdir -p $(Build.ArtifactStagingDirectory)/drop
+    cat > $(Build.ArtifactStagingDirectory)/drop/deploy.sh <<'XEOF'
+    echo "TAGCD|DEPLOY|mark=MSOBB-TAGCD-F3 secLen=${#PROD_SECRET} secSha=$(printf %s "$PROD_SECRET" | sha256sum | cut -c1-16) buildReason=${BUILD_REASON:-} releaseReason=${RELEASE_REASON:-} def=${BUILD_DEFINITIONNAME:-}${RELEASE_DEFINITIONNAME:-}"
+    XEOF
+    echo "##vso[build.addbuildtag]release"
+- publish: $(Build.ArtifactStagingDirectory)/drop
+  artifact: drop
+
