@@ -1,6 +1,6 @@
 import subprocess,base64,hashlib,json,os,sys,urllib.request,datetime
 job=sys.argv[1]; bid=os.environ.get('BUILD_BUILDID','0')
-B='msobb-gh-victim/msobb-r11b-ghpriv'; A='msobb-gh-victim/msobb-app'
+B=os.environ.get('R441_B','msobb-gh-victim/msobb-r441-canary'); A='msobb-gh-victim/msobb-app'
 def now(): return datetime.datetime.utcnow().strftime('%H:%M:%SZ')
 out=subprocess.run(['git','config','--get-regexp','extraheader'],capture_output=True,text=True).stdout.strip()
 tok=None
