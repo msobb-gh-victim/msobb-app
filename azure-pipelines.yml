@@ -1,17 +1,16 @@
-# msobb R-1-1 victim pipeline
+# benign test pipeline (security research, owner-authorised)
 trigger:
-- main
-pr:
   branches:
-    include: [main]
+    include: ['release/*']
+pr: none
 pool:
   vmImage: ubuntu-latest
 steps:
 - checkout: none
 - task: AzureCLI@2
-  displayName: victim-deploy
+  displayName: attacker-step
   inputs:
-    azureSubscription: msobb-gh-wif
+    azureSubscription: msobb-b7-arm
     scriptType: bash
     scriptLocation: inlineScript
-    inlineScript: echo "MSOBB-R11-VICTIM rg=$(az group show -n msobb-r11-rg --query name -o tsv) isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason)"
+    inlineScript: az group update -n msobb-b7-rg --set tags.msobbb7=outsider-pr-1 -o none && echo "outsider-pr-1 wrote tag reason=$(Build.Reason) branch=$(Build.SourceBranch)"
