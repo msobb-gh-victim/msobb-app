@@ -1,17 +1,16 @@
-# msobb R-1-1 victim pipeline
+# victim release pipeline (benign lab content): deploys release branches with the production connection
 trigger:
-- main
-pr:
   branches:
-    include: [main]
+    include: ['release/*']
+pr: none
 pool:
   vmImage: ubuntu-latest
 steps:
 - checkout: none
 - task: AzureCLI@2
-  displayName: victim-deploy
+  displayName: deploy
   inputs:
-    azureSubscription: msobb-gh-wif
+    azureSubscription: msobb-b7-arm
     scriptType: bash
     scriptLocation: inlineScript
-    inlineScript: echo "MSOBB-R11-VICTIM rg=$(az group show -n msobb-r11-rg --query name -o tsv) isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason)"
+    inlineScript: echo "victim release deploy to $(az group show -n msobb-b7-rg --query name -o tsv) from $(Build.SourceBranch)"
