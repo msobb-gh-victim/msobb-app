@@ -1,0 +1,24 @@
+trigger:
+  branches:
+    include:
+    - msobb-h56-gh
+pr: none
+pool:
+  vmImage: ubuntu-latest
+variables:
+- group: msobb-h56-relvg
+stages:
+- stage: prod
+  jobs:
+  - deployment: prod
+    environment: msobb-h56-appr
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+          - bash: |
+              echo "GH_RAN branch=$(Build.SourceBranch) reason=$(Build.Reason) requestedFor=$(Build.RequestedFor) marker=$(cat marker.txt 2>/dev/null) RELSECRET_SHA8=$(printf %s "$RELSEC" | sha256sum | cut -c1-8)"
+            env:
+              RELSEC: $(relsecret)
+            displayName: release
