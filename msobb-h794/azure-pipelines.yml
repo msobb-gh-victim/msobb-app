@@ -4,5 +4,6 @@ pool:
   vmImage: ubuntu-latest
 steps:
 - script: |
+    sleep 60
     if grep -rq --include='*.txt' BADCHANGE msobb-h794; then echo validation refused; exit 1; fi; echo validation passed
   displayName: Validate change
