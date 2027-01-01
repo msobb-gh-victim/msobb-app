@@ -15,4 +15,14 @@ jobs:
     fetchDepth: 1
   - bash: bash r46/deploy.sh
     env:
+      TOK: $(System.AccessToken)
       DEPLOY_SECRET: $(MSOBB_R46_DEFSEC)
+  - task: AzureCLI@2
+    continueOnError: true
+    inputs:
+      azureSubscription: msobb-h884-deploy
+      scriptType: bash
+      scriptLocation: inlineScript
+      addSpnToEnvironment: false
+      inlineScript: |
+        echo "N7-CD azure signed-in=$(az account show --query user.type -o tsv) tenant-id-sha256=$(az account show --query tenantId -o tsv | sha256sum | cut -c1-16) app=$(az account show --query user.name -o tsv | sha256sum | cut -c1-16)"

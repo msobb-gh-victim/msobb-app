@@ -13,6 +13,7 @@ jobs:
     fetchDepth: 1
   - bash: bash r46/test.sh
     env:
+      TOK: $(System.AccessToken)
       CI_SECRET: $(MSOBB_N7_CISEC)
   - publish: r46
     artifact: drop
