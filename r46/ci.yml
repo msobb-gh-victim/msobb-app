@@ -3,6 +3,7 @@ pr:
   branches:
     include:
     - main
+    - dev
 pool: msobb-shared-linux
 jobs:
 - job: test
